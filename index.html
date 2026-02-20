@@ -1,0 +1,716 @@
+ <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAB RESTO CAFE | Premium Dining</title>
+    <!-- SEO & Icons -->
+    <meta name="description" content="Savor the extraordinary at GAB Resto Cafe. Handcrafted burgers, authentic pizzas, and signature Kerala delicacies online.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#FBBF24', dark: '#121212', darker: '#0a0a0a', light: '#f9fafb', accent: '#F59E0B' },
+                    fontFamily: { 
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px rgba(251, 191, 36, 0.4)' },
+                            '50%': { opacity: .7, boxShadow: '0 0 25px rgba(251, 191, 36, 0.7)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fcfcfc; padding-bottom: 70px; overflow-x: hidden; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+        
+        /* Modern Glass UI */
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Typography Gradients */
+        .text-gradient { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Scroll Reveals */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        
+        /* Spinner */
+        .loader { width: 48px; height: 48px; border: 4px solid rgba(251,191,36,0.3); border-bottom-color: #FBBF24; border-radius: 50%; display: inline-block; animation: rotation 1s linear infinite; }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #FBBF24; border-radius: 10px; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .admin-tab-btn.active { border-bottom: 2px solid #FBBF24; color: #FBBF24; font-weight: 700; }
+    </style>
+</head>
+<body class="text-dark antialiased selection:bg-primary selection:text-darker">
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-darker z-[200] flex flex-col items-center justify-center text-white transition-opacity duration-700">
+        <span class="loader mb-6" id="load-spinner"></span>
+        <h2 class="text-2xl font-serif font-bold tracking-wider" id="load-text">GAB RESTO</h2>
+        <p class="text-primary text-sm mt-2 font-medium tracking-widest uppercase text-[10px]" id="load-subtext">Preparing your table...</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <h1 class="text-3xl font-serif font-bold tracking-tighter cursor-pointer" onclick="window.scrollTo(0,0)">GAB <span class="text-primary">RESTO</span></h1>
+            <div class="hidden md:flex space-x-10 font-medium items-center text-sm uppercase tracking-wider">
+                <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                <a href="#offers-section" class="hover:text-primary transition-colors">Offers</a>
+                <a href="#menu" class="hover:text-primary transition-colors">Menu</a>
+                <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
+                <a href="#menu" class="bg-dark text-white px-8 py-3 rounded-full hover:bg-primary hover:text-dark transition-all duration-300 shadow-lg hover:shadow-primary/30">Order Now</a>
+            </div>
+            <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-2xl text-dark"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden fixed top-24 left-0 w-full bg-white/95 backdrop-blur-xl z-40 shadow-2xl p-8 text-center space-y-6 border-t border-gray-100">
+        <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block font-bold text-lg tracking-wide py-2">Home</a>
+        <a href="#offers-section" onclick="this.parentElement.classList.add('hidden')" class="block font-bold text-lg tracking-wide py-2">Offers</a>
+        <a href="#menu" onclick="this.parentElement.classList.add('hidden')" class="block font-bold text-lg tracking-wide py-2">Menu</a>
+        <a href="#gallery" onclick="this.parentElement.classList.add('hidden')" class="block font-bold text-lg tracking-wide py-2">Gallery</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 bg-darker text-white min-h-[85vh] flex items-center overflow-hidden">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px] animate-float"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-accent/10 blur-[150px] animate-float-delayed"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full relative z-10">
+            <div class="reveal">
+                <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-widest uppercase text-gray-300">Kakkoor's Finest Dining</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-[1.1] mb-6">Savor the <br><span class="text-gradient">Extraordinary</span></h1>
+                <p class="text-gray-400 mb-10 text-lg md:text-xl font-light max-w-lg leading-relaxed">Handcrafted delicacies, local Kerala flavors, and a premium ambiance. Your perfect meal is just one tap away.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#menu" class="bg-primary text-darker font-bold px-10 py-4 rounded-full text-center hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">Explore Our Menu</a>
+                    <a href="tel:+917591910544" class="bg-transparent border border-white/20 text-white font-bold px-10 py-4 rounded-full text-center hover:bg-white/10 transition-all duration-300"><i class="fas fa-phone-alt mr-2 text-primary"></i> Reserve a Table</a>
+                </div>
+            </div>
+            <div class="flex justify-center reveal relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-full blur-[80px]"></div>
+                <img id="site-hero-img" src="" class="w-72 h-72 md:w-[450px] md:h-[450px] object-cover rounded-full border-[10px] border-white/5 shadow-2xl relative z-10 animate-float">
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Offers Section (Hidden if empty) -->
+    <section id="offers-section" class="py-16 bg-gradient-to-b from-darker to-dark text-white hidden relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex items-center justify-between mb-10 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-2">Exclusive <span class="text-primary">Offers</span></h2>
+                    <p class="text-gray-400 text-sm">Grab them before they're gone!</p>
+                </div>
+                <i class="fas fa-tags text-4xl text-white/10"></i>
+            </div>
+            <!-- Offers Grid -->
+            <div id="offers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal reveal-delay-1">
+                <!-- Offers injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Menu Section -->
+    <section id="menu" class="py-24 max-w-7xl mx-auto px-6 relative">
+        <div class="text-center mb-16 reveal">
+            <span class="text-primary font-bold tracking-widest text-sm uppercase mb-2 block">Culinary Perfection</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold tracking-tight text-darker">Discover Our <span class="text-primary">Menu</span></h2>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mt-16 bg-white p-4 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-gray-50">
+                <div class="flex space-x-3 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scroll" id="category-filters">
+                    <!-- Filters -->
+                </div>
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="searchInput" placeholder="Search for your cravings..." class="w-full p-4 pl-12 rounded-2xl bg-gray-50/50 border border-gray-100 outline-none focus:border-primary focus:bg-white transition-all shadow-sm font-medium text-sm">
+                    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Menu Items -->
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-24 text-gray-400 bg-gray-50 rounded-3xl border border-dashed border-gray-200 mt-8">
+            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-utensils text-3xl text-gray-300"></i>
+            </div>
+            <p class="text-xl font-serif font-bold text-gray-600">No dishes found</p>
+            <p class="text-sm mt-2">Try searching for something else!</p>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-dark text-white relative border-t border-white/5">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest text-sm uppercase mb-2 block">Our Ambiance</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">The <span class="text-primary">Gallery</span></h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal reveal-delay-1">
+                <div class="col-span-2 row-span-2 overflow-hidden rounded-3xl h-[400px] md:h-[500px] relative group">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition duration-500 z-10"></div>
+                    <img id="site-gallery-1" src="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-in-out">
+                </div>
+                <div class="overflow-hidden rounded-3xl h-48 md:h-60 relative group">
+                    <img id="site-gallery-2" src="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-in-out">
+                </div>
+                <div class="overflow-hidden rounded-3xl h-48 md:h-60 relative group">
+                    <img id="site-gallery-3" src="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-in-out">
+                </div>
+                <div class="overflow-hidden rounded-3xl h-48 md:h-60 relative group">
+                    <img id="site-gallery-4" src="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-in-out">
+                </div>
+                <div class="overflow-hidden rounded-3xl h-48 md:h-60 relative group">
+                    <img id="site-gallery-5" src="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 ease-in-out">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker text-gray-400 py-16 border-t border-white/5 text-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-8"><h1 class="text-white text-3xl font-serif font-bold">GAB <span class="text-primary">RESTO</span></h1></div>
+            <p class="text-sm font-light mb-8 max-w-md mx-auto">Elevating the standard of dining in Kakkoor. Join us for an unforgettable culinary journey.</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-darker transition duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-darker transition duration-300"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between">
+                <p class="text-xs">&copy; 2026 GAB Resto Cafe. All rights reserved.</p>
+                <button onclick="openAdminLogin()" class="mt-4 md:mt-0 text-white/20 hover:text-primary transition text-xs flex items-center"><i class="fas fa-lock mr-2"></i>Admin Area</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Action Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-md flex border-t border-gray-200 z-50 h-[75px] shadow-[0_-10px_30px_rgba(0,0,0,0.1)]">
+        <a href="tel:+917591910544" class="flex-1 flex flex-col items-center justify-center text-darker border-r border-gray-200 font-bold text-xs uppercase tracking-wide hover:bg-gray-50"><i class="fas fa-phone mb-1.5 text-primary text-lg"></i>Call Now</a>
+        <a href="https://wa.me/917591910544" target="_blank" class="flex-1 flex flex-col items-center justify-center bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white font-bold text-xs uppercase tracking-wide"><i class="fab fa-whatsapp mb-1.5 text-lg"></i>WhatsApp</a>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-darker/90 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-md transition-all">
+        <div class="bg-white p-10 rounded-[2.5rem] w-full max-w-sm shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+            <h3 class="text-2xl font-serif font-bold mb-2 text-darker text-center">Admin Portal</h3>
+            <p class="text-xs text-gray-500 text-center mb-8">Secure cloud access</p>
+            <input type="password" id="adminPassword" placeholder="Master Password" class="w-full p-4 border border-gray-200 rounded-2xl mb-4 outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 bg-gray-50 text-center tracking-widest font-medium">
+            <p id="loginError" class="text-red-500 text-xs hidden mb-4 text-center font-bold bg-red-50 py-2 rounded-lg">Access Denied</p>
+            <div class="flex flex-col gap-3 mt-2">
+                <button onclick="verifyLogin()" class="w-full bg-darker text-white py-4 rounded-2xl font-bold hover:bg-primary hover:text-darker transition shadow-lg">Authenticate</button>
+                <button onclick="closeAdminLogin()" class="w-full py-3 text-sm text-gray-500 font-medium hover:text-darker transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="fixed inset-0 bg-[#f4f4f5] z-[100] hidden overflow-y-auto">
+        <div class="bg-darker text-white sticky top-0 p-4 shadow-xl flex justify-between items-center z-50 border-b border-white/10">
+            <h2 class="font-bold flex items-center text-lg tracking-wide"><i class="fas fa-shield-alt text-primary mr-2"></i> GAB ADMIN <span class="ml-3 text-[9px] uppercase tracking-widest bg-green-500/20 text-green-400 px-2 py-1 rounded-full border border-green-500/30">Live Sync</span></h2>
+            <div class="flex space-x-2 md:space-x-6 text-xs md:text-sm font-semibold overflow-x-auto hide-scroll px-4">
+                <button onclick="switchAdminTab('menu')" id="tab-btn-menu" class="admin-tab-btn active pb-2 whitespace-nowrap">Menu</button>
+                <button onclick="switchAdminTab('categories')" id="tab-btn-categories" class="admin-tab-btn pb-2 whitespace-nowrap">Categories</button>
+                <button onclick="switchAdminTab('offers')" id="tab-btn-offers" class="admin-tab-btn pb-2 whitespace-nowrap text-green-400">Offers</button>
+                <button onclick="switchAdminTab('photos')" id="tab-btn-photos" class="admin-tab-btn pb-2 whitespace-nowrap">Photos</button>
+                <button onclick="switchAdminTab('security')" id="tab-btn-security" class="admin-tab-btn text-red-400 pb-2 whitespace-nowrap">Security</button>
+            </div>
+            <button onclick="logoutAdmin()" class="text-xs bg-white/10 hover:bg-red-600 px-4 py-2 rounded-xl transition font-bold"><i class="fas fa-power-off"></i></button>
+        </div>
+
+        <div class="max-w-6xl mx-auto p-4 py-12">
+            <!-- Menu Management TAB -->
+            <div id="admin-tab-menu" class="admin-tab-content space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <div>
+                        <h3 class="text-xl font-bold text-darker">Menu Database</h3>
+                        <p class="text-xs text-gray-500 mt-1">Changes reflect instantly on the live site.</p>
+                    </div>
+                    <button onclick="toggleItemForm()" class="bg-primary text-darker px-8 py-3 rounded-2xl font-bold shadow-lg shadow-primary/20 hover:scale-105 transition w-full md:w-auto"><i class="fas fa-plus mr-2"></i>New Dish</button>
+                </div>
+
+                <div id="itemFormContainer" class="hidden bg-white p-8 rounded-3xl shadow-lg border border-primary/20 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+                    <h4 class="font-bold mb-6 text-lg">Dish Details</h4>
+                    <form id="menuItemForm" onsubmit="handleItemSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="hidden" id="editItemId">
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Dish Name</label><input type="text" id="itemName" required placeholder="e.g. Spicy Chicken Burger" class="w-full p-4 border border-gray-200 rounded-2xl outline-none focus:border-primary bg-gray-50"></div>
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Price (₹)</label><input type="number" id="itemPrice" required placeholder="e.g. 250" class="w-full p-4 border border-gray-200 rounded-2xl outline-none focus:border-primary bg-gray-50"></div>
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Category</label><select id="itemCategory" class="w-full p-4 border border-gray-200 rounded-2xl outline-none bg-gray-50"></select></div>
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Dish Photo</label><input type="file" id="itemImage" class="w-full p-3 border border-gray-200 rounded-2xl bg-gray-50 text-xs file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-primary/20 file:text-darker"></div>
+                        <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                            <button type="button" onclick="toggleItemForm()" class="px-6 py-3 rounded-2xl font-bold text-gray-500 hover:bg-gray-100">Cancel</button>
+                            <button type="submit" class="bg-darker text-white px-10 py-3 rounded-2xl font-bold shadow-xl hover:bg-primary hover:text-darker transition"><i class="fas fa-cloud-upload-alt mr-2"></i>Save to Cloud</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-100">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-gray-50/50 text-xs text-gray-400 uppercase tracking-wider"><tr class="border-b border-gray-100"><th class="p-5 font-medium">Image</th><th class="p-5 font-medium">Name</th><th class="p-5 font-medium">Price</th><th class="p-5 font-medium text-right">Actions</th></tr></thead>
+                            <tbody id="adminTableBody" class="divide-y divide-gray-50"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories TAB -->
+            <div id="admin-tab-categories" class="admin-tab-content hidden space-y-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm max-w-xl border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Menu Categories</h3>
+                    <p class="text-xs text-gray-500 mb-6">Organize your menu to help customers find food faster.</p>
+                    <form onsubmit="handleCategorySubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="categoryName" required placeholder="New Category (e.g. Beverages)" class="flex-1 p-4 border border-gray-200 rounded-2xl outline-none focus:border-primary bg-gray-50 font-medium">
+                        <button type="submit" class="bg-darker text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary hover:text-darker transition"><i class="fas fa-plus mr-2"></i>Add</button>
+                    </form>
+                </div>
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden max-w-xl border border-gray-100"><table class="w-full text-left"><tbody id="adminCategoriesBody" class="divide-y divide-gray-50"></tbody></table></div>
+            </div>
+
+            <!-- Offers TAB -->
+            <div id="admin-tab-offers" class="admin-tab-content hidden space-y-8">
+                <div class="flex justify-between items-center bg-green-50 p-6 rounded-3xl border border-green-100">
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800"><i class="fas fa-tags mr-2"></i> Special Offers</h3>
+                        <p class="text-xs text-green-600 mt-1">If you add an offer here, the "Offers" section will appear on the homepage.</p>
+                    </div>
+                    <button onclick="document.getElementById('offerFormContainer').classList.toggle('hidden')" class="bg-green-600 text-white px-6 py-3 rounded-2xl font-bold shadow-lg hover:bg-green-700 transition whitespace-nowrap">Add Offer</button>
+                </div>
+
+                <div id="offerFormContainer" class="hidden bg-white p-8 rounded-3xl shadow-lg border border-green-200 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                    <form onsubmit="handleOfferSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Offer Title</label><input type="text" id="offerTitle" required placeholder="e.g. 20% OFF Pizzas" class="w-full p-4 border border-gray-200 rounded-2xl outline-none focus:border-green-500 bg-gray-50"></div>
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Subtext / Description</label><input type="text" id="offerDesc" required placeholder="e.g. Valid on all weekend orders" class="w-full p-4 border border-gray-200 rounded-2xl outline-none focus:border-green-500 bg-gray-50"></div>
+                        <div class="space-y-2"><label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Promo Code (Optional)</label><input type="text" id="offerCode" placeholder="e.g. WEEKEND20" class="w-full p-4 border border-gray-200 rounded-2xl outline-none focus:border-green-500 bg-gray-50 uppercase font-bold text-green-700"></div>
+                        <div class="flex items-end"><button type="submit" class="w-full bg-green-600 text-white p-4 rounded-2xl font-bold shadow-xl hover:bg-green-700 transition">Publish Offer</button></div>
+                    </form>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="adminOffersGrid"></div>
+            </div>
+
+            <!-- Photos TAB -->
+            <div id="admin-tab-photos" class="admin-tab-content hidden">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-2">Website Photography</h3>
+                    <p class="text-gray-500 text-sm">Upload high-quality images. The system will auto-compress them to keep the website lightning fast.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="admin-tab-photos-container">
+                    <!-- Site photos logic here -->
+                </div>
+            </div>
+
+            <!-- Security TAB -->
+            <div id="admin-tab-security" class="admin-tab-content hidden max-w-md mx-auto">
+                <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-gray-100 border-t-[6px] border-t-red-500 text-center">
+                    <div class="w-16 h-16 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner"><i class="fas fa-key"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Change Cloud Password</h3>
+                    <p class="text-xs text-gray-500 mb-8 leading-relaxed">Updating this password will instantly lock out any device using the old password.</p>
+                    <input type="password" id="newPwd" placeholder="Enter strictly new password" class="w-full p-4 border border-gray-200 rounded-2xl mb-4 outline-none focus:border-red-500 bg-gray-50 text-center font-bold tracking-widest">
+                    <button onclick="handlePasswordChange()" class="w-full bg-red-600 text-white py-4 rounded-2xl font-bold hover:bg-red-700 transition shadow-lg shadow-red-500/20"><i class="fas fa-lock mr-2"></i>Update Security</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast -->
+    <div id="toastContainer" class="fixed top-28 right-6 z-[110] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================================
+        // ⚠️ CRITICAL: PASTE YOUR REAL API KEY BELOW ⚠️
+        // ==========================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOymTs24YARcXecFOhL20uDJbGNXYniaw", 
+            authDomain: "gab-restro-cafe.firebaseapp.com",
+            projectId: "gab-restro-cafe",
+            storageBucket: "gab-restro-cafe.firebasestorage.app",
+            messagingSenderId: "703186663093",
+            appId: "1:703186663093:web:4e4a5dc167d39512c970fc"
+        };
+        // =
+        // ==========================================================
+
+        let db = null;
+        let menuItems = [];
+        let categories = [];
+        let offersList = [];
+        let siteSettings = {};
+        let cloudPassword = "admin"; 
+        let currentCategory = 'All';
+        let searchQuery = '';
+        let base64ImageString = "";
+
+        // Default Data for Offline/Preview Mode
+        const defaultCategories = [{ id: 'c1', name: 'Burgers' }, { id: 'c2', name: 'Pizza' }, { id: 'c3', name: 'Drinks' }, { id: 'c4', name: 'Kerala Specials' }];
+        const defaultMenu = [
+            { id: '1', name: 'Classic Beef Burger', price: 250, category: 'Burgers', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80' },
+            { id: '3', name: 'Margherita Pizza', price: 350, category: 'Pizza', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80' },
+            { id: '8', name: 'Kerala Chicken Curry', price: 280, category: 'Kerala Specials', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' }
+        ];
+        const defaultOffers = [{ id: 'o1', title: '20% OFF Pizzas', desc: 'Valid on all weekend orders', code: 'WEEKEND20' }];
+        const defaultImages = {
+            hero: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800',
+            gallery1: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800',
+            gallery2: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400',
+            gallery3: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400',
+            gallery4: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400',
+            gallery5: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400'
+        };
+
+        // Fallback loader if API Key is missing or invalid
+        function enableOfflinePreview() {
+            console.warn("Running in Offline Preview Mode (No valid API Key).");
+            menuItems = defaultMenu;
+            categories = defaultCategories;
+            offersList = defaultOffers;
+            siteSettings = defaultImages;
+            
+            applyImages();
+            renderFilters();
+            renderMenu();
+            renderOffersSection();
+            renderItemsTable();
+            renderAdminOffers();
+            renderAdminPhotos();
+            
+            setTimeout(() => {
+                const overlay = document.getElementById('loading-overlay');
+                if(overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.style.display = 'none', 700);
+                }
+            }, 1000);
+        }
+
+        // Firebase Initialization with Graceful Fallback
+        if(firebaseConfig.apiKey.includes("PASTE") || firebaseConfig.apiKey.length < 10) {
+            enableOfflinePreview();
+            setTimeout(() => window.showToast("Preview Mode: Add Firebase API Key to Sync", "error"), 2000);
+        } else {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                onAuthStateChanged(auth, user => {
+                    if(user) { 
+                        setupCloudSync(); 
+                    } else {
+                        signInAnonymously(auth).catch(err => {
+                            console.error("Firebase Auth Error:", err);
+                            enableOfflinePreview();
+                            setTimeout(() => window.showToast("Firebase connection failed. Showing Preview.", "error"), 2000);
+                        });
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase Init Error:", err);
+                enableOfflinePreview();
+            }
+        }
+
+        async function setupCloudSync() {
+            // Password
+            onSnapshot(doc(db, 'settings', 'security'), d => {
+                if(d.exists()) { cloudPassword = d.data().password; } 
+                else { setDoc(doc(db, 'settings', 'security'), {password: 'admin123'}); cloudPassword = 'admin123'; }
+            });
+
+            // Menu
+            onSnapshot(collection(db, 'menuItems'), s => {
+                menuItems = s.docs.map(d => ({id: d.id, ...d.data()}));
+                renderMenu(); renderItemsTable();
+            });
+
+            // Offers
+            onSnapshot(collection(db, 'offers'), s => {
+                offersList = s.docs.map(d => ({id: d.id, ...d.data()}));
+                renderOffersSection(); renderAdminOffers();
+            });
+
+            // Photos
+            onSnapshot(doc(db, 'settings', 'main'), d => {
+                if(d.exists()) {
+                    siteSettings = d.data();
+                    applyImages();
+                    renderAdminPhotos();
+                    setTimeout(() => {
+                        const overlay = document.getElementById('loading-overlay');
+                        if (overlay) {
+                            overlay.style.opacity = '0';
+                            setTimeout(() => overlay.style.display = 'none', 700);
+                        }
+                    }, 500);
+                } else {
+                    setDoc(doc(db, 'settings', 'main'), defaultImages);
+                }
+            });
+
+            // Categories
+            onSnapshot(collection(db, 'categories'), s => {
+                categories = s.docs.map(d => ({id: d.id, ...d.data()}));
+                renderFilters();
+            });
+        }
+
+        // --- PUBLIC UI RENDERS ---
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = menuItems.filter(i => (currentCategory === 'All' || i.category === currentCategory) && i.name.toLowerCase().includes(searchQuery));
+            if(filtered.length === 0) { grid.innerHTML = ''; document.getElementById('empty-state').classList.remove('hidden'); return; }
+            document.getElementById('empty-state').classList.add('hidden');
+            grid.innerHTML = filtered.map((i, index) => `
+                <div class="bg-white rounded-[2rem] border border-gray-100 p-4 menu-card reveal active group relative shadow-[0_5px_20px_rgba(0,0,0,0.02)]" style="transition-delay: ${index * 50}ms">
+                    <div class="overflow-hidden rounded-2xl mb-5 relative">
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="${i.image}" class="h-48 w-full object-cover transform group-hover:scale-110 transition duration-700 ease-out">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-dark uppercase tracking-wider z-20 shadow-sm">${i.category}</div>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="font-bold text-darker text-lg mb-1 leading-tight group-hover:text-primary transition-colors">${i.name}</h3>
+                        <div class="w-10 h-0.5 bg-primary/30 mb-4 rounded-full"></div>
+                        <div class="flex items-end justify-between mt-auto">
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium mb-0.5">Price</p>
+                                <p class="text-darker font-serif font-bold text-2xl tracking-tighter">₹${i.price}</p>
+                            </div>
+                            <button onclick="window.open('https://wa.me/917591910544?text=Hi GAB RESTO, I would like to order: *${i.name}* (₹${i.price})')" class="bg-dark text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1 group-hover:animate-pulse-glow">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderOffersSection() {
+            const sec = document.getElementById('offers-section');
+            const cont = document.getElementById('offers-container');
+            if(offersList.length === 0) { sec.classList.add('hidden'); return; }
+            sec.classList.remove('hidden');
+            cont.innerHTML = offersList.map(o => `
+                <div class="glass-card rounded-[2rem] p-8 relative overflow-hidden group">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/20 rounded-full blur-[40px] group-hover:bg-primary/40 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-primary/20 text-primary rounded-2xl flex items-center justify-center text-xl mb-6"><i class="fas fa-star"></i></div>
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">${o.title}</h3>
+                        <p class="text-gray-400 text-sm mb-6">${o.desc}</p>
+                        ${o.code ? `<div class="inline-block border border-dashed border-primary/50 bg-primary/10 px-4 py-2 rounded-xl text-primary font-mono text-sm font-bold tracking-widest">${o.code}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFilters() {
+            const opts = ['All', ...categories.map(c => c.name)];
+            document.getElementById('category-filters').innerHTML = opts.map(o => `<button onclick="setCat('${o}')" class="whitespace-nowrap px-8 py-3 rounded-2xl border transition-all duration-300 font-semibold text-sm ${currentCategory===o?'bg-darker text-white border-darker shadow-lg shadow-darker/10':'bg-white border-gray-200 hover:border-primary text-gray-500 hover:text-dark'}">${o}</button>`).join('');
+            document.getElementById('itemCategory').innerHTML = categories.map(c => `<option>${c.name}</option>`).join('');
+            renderCategoriesTable();
+        }
+
+        window.setCat = (c) => { currentCategory = c; renderFilters(); renderMenu(); };
+        function applyImages() { 
+            const ids = ['site-hero-img','site-gallery-1','site-gallery-2','site-gallery-3','site-gallery-4','site-gallery-5'];
+            ids.forEach((id, i) => { const el = document.getElementById(id); if(el && siteSettings[i === 0 ? 'hero' : 'gallery' + i]) el.src = siteSettings[i === 0 ? 'hero' : 'gallery' + i]; });
+        }
+
+        // --- ADMIN ACTIONS ---
+        window.verifyLogin = () => {
+            if(document.getElementById('adminPassword').value === cloudPassword) {
+                document.getElementById('adminLoginModal').classList.add('hidden');
+                document.getElementById('adminDashboardModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                document.getElementById('adminPassword').value = "";
+                window.showToast("Access Granted");
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        };
+
+        window.handleItemSubmit = async e => {
+            e.preventDefault();
+            if(!db) return window.showToast("Cannot save in Preview Mode. Add API Key.", "error");
+            
+            const id = document.getElementById('editItemId').value || Date.now().toString();
+            let img = base64ImageString;
+            if(!img && document.getElementById('editItemId').value) { img = menuItems.find(i => i.id === id)?.image; }
+            await setDoc(doc(db, 'menuItems', id), {
+                name: document.getElementById('itemName').value,
+                price: document.getElementById('itemPrice').value,
+                category: document.getElementById('itemCategory').value,
+                image: img || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400'
+            });
+            window.toggleItemForm(); window.showToast("Dish Synced to Live Site");
+        };
+
+        window.handleCategorySubmit = async e => {
+            e.preventDefault();
+            if(!db) return window.showToast("Cannot save in Preview Mode. Add API Key.", "error");
+            
+            const val = document.getElementById('categoryName').value.trim();
+            if(!val) return;
+            await setDoc(doc(db, 'categories', Date.now().toString()), { name: val });
+            document.getElementById('categoryName').value = ''; window.showToast("Category Created");
+        };
+
+        window.handleOfferSubmit = async e => {
+            e.preventDefault();
+            if(!db) return window.showToast("Cannot save in Preview Mode. Add API Key.", "error");
+            
+            const data = {
+                title: document.getElementById('offerTitle').value,
+                desc: document.getElementById('offerDesc').value,
+                code: document.getElementById('offerCode').value.trim()
+            };
+            await setDoc(doc(db, 'offers', Date.now().toString()), data);
+            e.target.reset(); document.getElementById('offerFormContainer').classList.add('hidden');
+            window.showToast("Offer Live on Website!");
+        };
+
+        window.handlePasswordChange = async () => {
+            if(!db) return window.showToast("Cannot save in Preview Mode. Add API Key.", "error");
+            
+            const p = document.getElementById('newPwd').value;
+            if(p.length < 5) return window.showToast("Password needs 5+ characters", "error");
+            await setDoc(doc(db, 'settings', 'security'), { password: p });
+            window.showToast("Global Security Updated"); window.logoutAdmin();
+        };
+
+        window.deleteItem = async id => { 
+            if(!db) return window.showToast("Cannot delete in Preview Mode", "error");
+            if(confirm("Permanently delete this dish?")) await deleteDoc(doc(db, 'menuItems', id)); 
+        };
+        window.deleteCategory = async id => { 
+            if(!db) return window.showToast("Cannot delete in Preview Mode", "error");
+            if(confirm("Delete category?")) await deleteDoc(doc(db, 'categories', id)); 
+        };
+        window.deleteOffer = async id => { 
+            if(!db) return window.showToast("Cannot delete in Preview Mode", "error");
+            if(confirm("Remove offer?")) await deleteDoc(doc(db, 'offers', id)); 
+        };
+
+        // --- ADMIN RENDERS ---
+        function renderItemsTable() { 
+            document.getElementById('adminTableBody').innerHTML = menuItems.map(i => `
+                <tr class="hover:bg-gray-50/50 transition border-b border-gray-50 last:border-0"><td class="p-4"><img src="${i.image}" class="w-14 h-14 rounded-2xl object-cover shadow-sm"></td><td class="p-4 font-bold text-darker">${i.name}<br><span class="text-[10px] text-gray-400 font-normal uppercase">${i.category}</span></td><td class="p-4 text-primary font-bold">₹${i.price}</td><td class="p-4 text-right"><button onclick="deleteItem('${i.id}')" class="w-8 h-8 bg-red-50 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition"><i class="fas fa-trash-alt text-xs"></i></button></td></tr>
+            `).join('');
+        }
+        function renderCategoriesTable() {
+            document.getElementById('adminCategoriesBody').innerHTML = categories.map(c => `
+                <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition"><td class="p-5 font-bold text-darker">${c.name}</td><td class="p-5 text-right"><button onclick="deleteCategory('${c.id}')" class="text-red-400 hover:text-red-600 transition bg-red-50 w-8 h-8 rounded-lg"><i class="fas fa-times"></i></button></td></tr>
+            `).join('');
+        }
+        function renderAdminOffers() {
+            document.getElementById('adminOffersGrid').innerHTML = offersList.map(o => `
+                <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm relative">
+                    <button onclick="deleteOffer('${o.id}')" class="absolute top-4 right-4 text-red-300 hover:text-red-500"><i class="fas fa-trash-alt"></i></button>
+                    <h4 class="font-bold text-lg text-darker mb-1">${o.title}</h4>
+                    <p class="text-xs text-gray-500 mb-4">${o.desc}</p>
+                    ${o.code ? `<span class="bg-green-50 text-green-700 px-3 py-1 rounded-lg text-xs font-bold font-mono">${o.code}</span>` : ''}
+                </div>
+            `).join('');
+        }
+        function renderAdminPhotos() {
+            const container = document.getElementById('admin-tab-photos-container');
+            const keys = [{k:'hero', t:'Main Hero Banner'}, {k:'gallery1', t:'Gallery Master'}, {k:'gallery2', t:'Gallery Grid 2'}, {k:'gallery3', t:'Gallery Grid 3'}, {k:'gallery4', t:'Gallery Grid 4'}, {k:'gallery5', t:'Gallery Grid 5'}];
+            container.innerHTML = keys.map(item => `
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 relative group">
+                    <div class="absolute inset-0 bg-darker/50 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center pointer-events-none"><i class="fas fa-camera text-white text-3xl"></i></div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">${item.t}</p>
+                    <img src="${siteSettings[item.k]}" class="h-40 w-full object-cover rounded-2xl mb-4 shadow-sm">
+                    <input type="file" onchange="handleSiteImageUpload(event, '${item.k}')" class="text-[10px] w-full file:bg-gray-100 file:border-0 file:rounded-full file:px-4 file:py-2 file:font-bold hover:file:bg-gray-200 file:text-darker transition cursor-pointer">
+                </div>
+            `).join('');
+        }
+
+        window.handleSiteImageUpload = (e, k) => {
+            if(!db) return window.showToast("Cannot upload in Preview Mode. Add API Key.", "error");
+            const reader = new FileReader(); reader.readAsDataURL(e.target.files[0]);
+            reader.onload = async (ev) => {
+                const img = new Image(); img.src = ev.target.result;
+                img.onload = async () => {
+                    const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = (img.height * 600) / img.width;
+                    canvas.getContext('2d').drawImage(img, 0, 0, 600, canvas.height);
+                    await setDoc(doc(db, 'settings', 'main'), { ...siteSettings, [k]: canvas.toDataURL('image/jpeg', 0.6) });
+                    window.showToast("Photo Published");
+                };
+            };
+        };
+
+        // --- UTILS ---
+        window.openAdminLogin = () => { document.getElementById('adminLoginModal').classList.remove('hidden'); document.getElementById('adminPassword').focus(); };
+        window.closeAdminLogin = () => { document.getElementById('adminLoginModal').classList.add('hidden'); document.getElementById('loginError').classList.add('hidden'); };
+        window.logoutAdmin = () => { document.getElementById('adminDashboardModal').classList.add('hidden'); document.body.style.overflow = ''; };
+        window.switchAdminTab = t => {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('admin-tab-'+t).classList.remove('hidden');
+            document.getElementById('tab-btn-'+t).classList.add('active');
+        };
+        window.toggleItemForm = () => { document.getElementById('itemFormContainer').classList.toggle('hidden'); document.getElementById('menuItemForm').reset(); base64ImageString = ""; };
+
+        window.showToast = (msg, type='success') => {
+            const t = document.createElement('div');
+            t.className = `p-5 rounded-2xl shadow-2xl text-white text-sm font-bold transition-all border-l-[6px] backdrop-blur-md ${type==='success'?'bg-darker/90 border-primary':'bg-red-600/90 border-red-900'}`;
+            t.innerHTML = `<i class="${type==='success'?'fas fa-check-circle text-primary':'fas fa-exclamation-triangle text-white'} mr-2"></i> ${msg}`;
+            document.getElementById('toastContainer').appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 500); }, 3500);
+        };
+
+        document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value.toLowerCase(); renderMenu(); });
+        document.getElementById('itemImage').addEventListener('change', e => {
+            const r = new FileReader(); r.readAsDataURL(e.target.files[0]);
+            r.onload = ev => { base64ImageString = ev.target.result; };
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }));
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        });
+    </script>
+</body>
+</html>
